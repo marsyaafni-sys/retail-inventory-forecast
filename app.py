@@ -15,15 +15,19 @@ st.markdown(
     """
     <style>
     :root {
+        color-scheme: light !important;
         --ink: #1e293b;
         --muted: #64748b;
         --primary: #4f46e5;
         --primary-dark: #3730a3;
         --primary-soft: #eef2ff;
         --line: #e2e8f0;
+        --input-bg: #f1f5f9;
+        --input-border: #cbd5e1;
     }
 
     .stApp {
+        color-scheme: light !important;
         background: #f8fafc;
         color: var(--ink);
         font-family: 'Segoe UI', sans-serif;
@@ -33,6 +37,140 @@ st.markdown(
     .block-container { max-width: 1120px; padding-top: 1.5rem; padding-bottom: 4rem; }
     h1, h2, h3 { font-family: 'Segoe UI', sans-serif; color: var(--ink); letter-spacing: -0.035em; }
     p, label, [data-testid="stCaptionContainer"] { color: var(--muted); }
+
+    /* Kartu form utama */
+    div[data-testid="stForm"] {
+        padding: 1.75rem !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 16px !important;
+        background: #ffffff !important;
+    }
+
+    /* Label input */
+    div[data-testid="stWidgetLabel"] label,
+    div[data-testid="stWidgetLabel"] label p {
+        color: var(--muted) !important;
+        font-weight: 500;
+    }
+
+    /* Kotak dropdown (selectbox) */
+    div[data-baseweb="select"] > div {
+        background-color: var(--input-bg) !important;
+        border: 1px solid var(--input-border) !important;
+        border-radius: 10px !important;
+        color: var(--ink) !important;
+        transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    div[data-baseweb="select"] > div > div {
+        background-color: transparent !important;
+    }
+    div[data-baseweb="select"] > div:hover {
+        border-color: #94a3b8 !important;
+    }
+    div[data-baseweb="select"] > div:focus-within {
+        background-color: #ffffff !important;
+        border-color: var(--primary) !important;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15) !important;
+    }
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] input,
+    div[data-baseweb="select"] svg {
+        color: var(--ink) !important;
+        fill: var(--ink) !important;
+    }
+
+    /* Menu opsi saat dropdown dibuka */
+    div[data-baseweb="popover"] > div {
+        background-color: #ffffff !important;
+        border: 0 !important;
+        border-radius: 10px !important;
+    }
+    div[data-baseweb="popover"] ul[role="listbox"],
+    div[data-baseweb="menu"] {
+        background-color: #ffffff !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 10px !important;
+        color: var(--ink) !important;
+    }
+    div[data-baseweb="popover"] li[role="option"] {
+        background-color: transparent !important;
+        color: var(--ink) !important;
+    }
+    div[data-baseweb="popover"] li[role="option"]:hover,
+    div[data-baseweb="popover"] li[aria-selected="true"] {
+        background-color: var(--primary-soft) !important;
+        color: var(--primary-dark) !important;
+    }
+
+    /* Kotak angka (number_input) & tombol - / + */
+    div[data-testid="stNumberInputContainer"] {
+        background-color: var(--input-bg) !important;
+        border: 1px solid var(--input-border) !important;
+        border-radius: 10px !important;
+        overflow: hidden;
+        transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    div[data-testid="stNumberInputContainer"]:hover {
+        border-color: #94a3b8 !important;
+    }
+    div[data-testid="stNumberInputContainer"]:focus-within {
+        background-color: #ffffff !important;
+        border-color: var(--primary) !important;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15) !important;
+    }
+    div[data-testid="stNumberInput"] div[data-baseweb="input"],
+    div[data-testid="stNumberInput"] div[data-baseweb="base-input"] {
+        background-color: var(--input-bg) !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    div[data-testid="stNumberInput"] input {
+        background-color: var(--input-bg) !important;
+        color: var(--ink) !important;
+        -webkit-text-fill-color: var(--ink) !important;
+        caret-color: var(--ink) !important;
+    }
+    div[data-testid="stNumberInputContainer"]:focus-within div[data-baseweb="input"],
+    div[data-testid="stNumberInputContainer"]:focus-within div[data-baseweb="base-input"],
+    div[data-testid="stNumberInputContainer"]:focus-within input {
+        background-color: #ffffff !important;
+    }
+    div[data-testid="stNumberInput"] button,
+    button[data-testid="stNumberInputStepDown"],
+    button[data-testid="stNumberInputStepUp"] {
+        background-color: #e2e8f0 !important;
+        color: var(--ink) !important;
+        border: 0 !important;
+        border-left: 1px solid var(--input-border) !important;
+        border-radius: 0 !important;
+    }
+    div[data-testid="stNumberInput"] button:hover,
+    button[data-testid="stNumberInputStepDown"]:hover,
+    button[data-testid="stNumberInputStepUp"]:hover {
+        background-color: var(--primary-soft) !important;
+        color: var(--primary-dark) !important;
+    }
+    div[data-testid="stNumberInput"] button svg {
+        fill: currentColor !important;
+        color: inherit !important;
+    }
+
+    /* Slider Diskon (garis terisi mengikuti primaryColor di .streamlit/config.toml) */
+    div[data-baseweb="slider"] div[role="slider"] {
+        background-color: var(--primary) !important;
+        border-color: var(--primary) !important;
+    }
+    div[data-testid="stSliderThumbValue"] {
+        color: var(--primary-dark) !important;
+        font-weight: 600 !important;
+    }
+
+    /* Ikon tooltip (?) */
+    div[data-testid="stTooltipIcon"] svg {
+        color: var(--muted) !important;
+        stroke: var(--muted) !important;
+    }
+
     div.stButton > button, div.stFormSubmitButton > button {
         min-height: 3rem;
         border: 0;
@@ -168,6 +306,7 @@ st.markdown(
         .block-container { padding: 1rem 1rem 3rem; }
         .hero { border-radius: 20px; }
         .brand { margin-bottom: 1.25rem; }
+        div[data-testid="stForm"] { padding: 1.15rem !important; }
     }
     </style>
     """,
